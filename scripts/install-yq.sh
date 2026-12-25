@@ -7,7 +7,7 @@
 # claudebox_info.json note: keep YQ_VERSION in sync with docs/build.md's version table.
 set -euo pipefail
 
-YQ_VERSION="v4.53.3"
+YQ_VERSION="v4.55.1"
 
 case "$(dpkg --print-architecture)" in
   amd64) yq_asset="yq_linux_amd64" ;;
@@ -31,11 +31,9 @@ curl -fsSL "${base_url}/checksums_hashes_order" -o "${work_dir}/checksums_hashes
   cd "$work_dir"
   sha256_field="$(grep -m1 -n "SHA-256" checksums_hashes_order | cut -f1 -d:)"
   sha256_field=$((sha256_field + 1))
-  # checksums lists "<filename> <hash1> <hash2> ..."; sha256sum -c wants "<hash>  <filename>"
-  grep "${yq_asset}[[:space:]]" checksums \
-    | sed 's/  /\t/g' \
-    | cut -f1,"${sha256_field}" \
-    | awk -F'\t' '{print $2 "  " $1}' \
+  # checksums lists "<filename> <hash1> <hash2> ..." and the separator width differs between
+  # releases; sha256sum -c wants "<hash>  <filename>"
+  awk -v asset="$yq_asset" -v field="$sha256_field" '$1 == asset {print $field "  " $1}' checksums \
     | sha256sum -c -
 )
 

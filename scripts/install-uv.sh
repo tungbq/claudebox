@@ -6,7 +6,7 @@
 # claudebox_info.json note: keep UV_VERSION in sync with docs/build.md's version table.
 set -euo pipefail
 
-UV_VERSION="0.11.32"
+UV_VERSION="0.14.0"
 
 case "$(dpkg --print-architecture)" in
   amd64) uv_target="x86_64-unknown-linux-gnu" ;;

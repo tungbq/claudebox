@@ -12,8 +12,8 @@ set -euo pipefail
 # install path verifies package integrity itself, so no separate checksum step is needed
 # the way gosu/yq (raw GitHub binary downloads) require one. npm must stay >= 12, or the
 # claude-code lockfile's allowScripts gate goes inert.
-NODE_VERSION="22.23.2"
-NPM_VERSION="12.0.1"
+NODE_VERSION="22.24.0"
+NPM_VERSION="12.2.3"
 
 case "$(dpkg --print-architecture)" in
   amd64) node_arch="x64" ;;
