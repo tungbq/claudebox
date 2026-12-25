@@ -16,7 +16,7 @@ underneath is meant to be thrown away and remade, not nursed.
 <!-- versions:start -->
 | Tool | Version |
 |---|---|
-| claude-code | 2.1.220 |
+| claude-code | 2.1.358 |
 | node | 22.23.2 |
 | npm | 12.0.1 |
 | python | 3.12 |
