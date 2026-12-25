@@ -157,7 +157,7 @@ committing; see [CONTRIBUTING.md](../CONTRIBUTING.md#bumping-the-claude-code-ver
 |---|---|---|
 | `pr-build-test.yml` | PR / push to `main` touching build inputs | shellcheck; build both arches; base image and Claude Code checks; Trivy → Security tab |
 | `release.yml` | `v*` tag | builds and pushes a staging manifest to GHCR, gates it (verify/smoke/bats/Trivy on both arches), then promotes that exact digest to the release tags via `docker buildx imagetools create` — never a second build. `latest` only moves for non-prerelease tags. CycloneDX SBOM, GitHub release. |
-| `scheduled-security-scan.yml` | cron | Trivy against the published `:latest` image |
+| `scheduled-security-scan.yml` | cron | Trivy against the published image (`:latest`, or `:edge` before the first release) |
 | `scheduled-version-check.yml` | cron | compares the npm-pinned `claude-code` version to npm latest; opens a bump PR on drift that bumps the manifest only — the lockfile (and its `allowScripts` grant) is deliberately left for a human to regenerate and review |
 
 CI uses GitHub Actions cache (`type=gha`, scoped per arch), so a local build starting

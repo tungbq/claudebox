@@ -87,7 +87,7 @@ presence with `which` instead of a version check.
   that exact digest (same checks as the PR workflow), then promotes it to the real
   release tags via `docker buildx imagetools create` — a re-tag, never a rebuild, so the
   bits that get scanned are provably the bits that ship.
-- **`scheduled-security-scan.yml`** — weekly Trivy scan of the published `:latest` image;
+- **`scheduled-security-scan.yml`** — weekly Trivy scan of the published image (`:latest`, or `:edge` before the first release);
   opens an issue (not a PR) on new findings.
 - **`scheduled-version-check.yml`** — weekly comparison of the pinned `claude-code`
   version against npm latest; opens a PR that bumps the manifest only, deliberately
