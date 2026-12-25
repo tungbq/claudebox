@@ -16,13 +16,13 @@ underneath is meant to be thrown away and remade, not nursed.
 <!-- versions:start -->
 | Tool | Version |
 |---|---|
-| claude-code | 2.1.220 |
-| node | 22.23.2 |
-| npm | 12.0.1 |
+| claude-code | 2.1.358 |
+| node | 22.24.0 |
+| npm | 12.2.3 |
 | python | 3.12 |
 | gh | 2.x |
-| uv | 0.11.32 |
-| yq | v4.53.3 |
+| uv | 0.14.0 |
+| yq | v4.55.1 |
 <!-- versions:end -->
 
 ## What's in the image / what's deliberately not

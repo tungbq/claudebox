@@ -9,7 +9,7 @@
 # claudebox_info.json note: keep GOSU_VERSION in sync with docs/build.md's version table.
 set -euo pipefail
 
-GOSU_VERSION="1.19"
+GOSU_VERSION="1.20"
 # tianon's signing key, per https://github.com/tianon/gosu#installation and INSTALL.md.
 GOSU_GPG_FINGERPRINT="B42F6819007F00F88E364FD4036A9C25BF357DD4"
 

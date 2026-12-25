@@ -3,9 +3,9 @@
   "private": true,
   "description": "Pinned, integrity-locked install set for claudebox — see scripts/gen-lockfile.sh",
   "dependencies": {
-    "@anthropic-ai/claude-code": "2.1.220"
+    "@anthropic-ai/claude-code": "2.1.358"
   },
   "allowScripts": {
-    "@anthropic-ai/claude-code@2.1.220": true
+    "@anthropic-ai/claude-code@2.1.358": true
   }
 }

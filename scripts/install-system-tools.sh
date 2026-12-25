@@ -5,6 +5,8 @@
 set -euo pipefail
 
 apt-get update
+# The base image tag lags Ubuntu security updates, so apply pending ones here.
+apt-get upgrade -y
 apt-get install -y --no-install-recommends \
   ca-certificates \
   curl \
