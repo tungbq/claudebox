@@ -63,3 +63,42 @@ CVE-2026-14257
 # Node bump available that ships a patched npm bundle. Re-review 2026-11-01.
 CVE-2026-69152
 CVE-2026-69192
+
+# gosu 1.20 is the latest release (verified 2026-12-25) and is still built with go1.24.6.
+# These are Go stdlib networking and parsing issues; gosu only switches user and execs, so
+# it does not reach that code. Re-review 2027-01-25.
+CVE-2026-78667
+CVE-2026-78669
+CVE-2026-97031
+CVE-2026-97044
+CVE-2026-97048
+CVE-2026-97049
+CVE-2026-97053
+CVE-2026-111943
+
+# tar bundled inside npm 12.2.3, the latest npm (verified 2026-12-25). Accepted risk, not a
+# false positive: npm uses this code to unpack packages, so installing an untrusted package
+# inside the container can reach it, including denial of service and arbitrary file read or
+# write. Remove these as soon as an npm release ships a fixed tar. Re-review 2027-01-25.
+CVE-2026-140118
+CVE-2026-140119
+CVE-2026-140229
+CVE-2026-140230
+CVE-2026-140231
+CVE-2026-140234
+CVE-2026-140235
+CVE-2026-140236
+CVE-2026-140238
+CVE-2026-140239
+CVE-2026-140240
+CVE-2026-140241
+CVE-2026-140242
+CVE-2026-140244
+CVE-2026-140245
+CVE-2026-140246
+CVE-2026-140247
+CVE-2026-140248
+CVE-2026-140249
+CVE-2026-140250
+CVE-2026-140251
+CVE-2026-140252
